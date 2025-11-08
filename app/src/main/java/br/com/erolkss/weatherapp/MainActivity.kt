@@ -74,8 +74,8 @@ class MainActivity : AppCompatActivity() {
                     val temperature = responsebody.main.temp.toString()
                     val humidity = responsebody.main.humidity
                     val windSpeed = responsebody.wind.speed
-                    val sunRise = responsebody.sys.sunrise
-                    val sunSet = responsebody.sys.sunset
+                    val sunRise = responsebody.sys.sunrise.toLong()
+                    val sunSet = responsebody.sys.sunset.toLong()
                     val seaLevel = responsebody.main.pressure
                     val condition = responsebody.weather.firstOrNull()?.main ?: "Unknown"
                     val maxTemp = responsebody.main.temp_max
@@ -87,8 +87,8 @@ class MainActivity : AppCompatActivity() {
                     binding.minTemp.text = "Max Temp: $minTemp ºC"
                     binding.humidity.text = "$humidity"
                     binding.windSpeed.text = "$windSpeed m/s"
-                    binding.sunrise.text = "$sunRise"
-                    binding.sunset.text = "$sunSet"
+                    binding.sunrise.text = "${time(sunRise)}"
+                    binding.sunset.text = "${time(sunSet)}"
                     binding.sea.text = "$seaLevel hPa"
                     binding.contition.text = condition
                     binding.day.text = dayName(System.currentTimeMillis())
@@ -144,6 +144,11 @@ class MainActivity : AppCompatActivity() {
     private fun date(): String {
         val sdf = SimpleDateFormat("dd MM yyyy", Locale.getDefault())
         return sdf.format((Date()))
+    }
+
+    private fun time(timestamp: Long): String {
+        val sdf = SimpleDateFormat("HH:mm", Locale.getDefault())
+        return sdf.format((Date(timestamp * 1000)))
     }
 
     fun dayName(timestamp: Long): String {
