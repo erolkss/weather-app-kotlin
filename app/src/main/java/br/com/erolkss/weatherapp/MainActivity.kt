@@ -95,7 +95,9 @@ class MainActivity : AppCompatActivity() {
                     binding.date.text = date()
                     binding.cityName.text = "$cityName"
 //                    Log.d(TAG, "onResponse: $temperature")
+                    changeImageAccordingToWeatherCondition(condition)
                 }
+
             }
 
             override fun onFailure(
@@ -106,6 +108,37 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
+    }
+
+    private fun changeImageAccordingToWeatherCondition(condition: String) {
+        when (condition) {
+            "Clear Sky", "Sunny", "Clear" -> {
+                binding.root.setBackgroundResource(R.drawable.sunny_background)
+                binding.lottieAnimationView.setAnimation(R.raw.sun)
+            }
+
+            "Partly Clouds", "Clouds", "Overcast", "Mist", "Foggy" -> {
+                binding.root.setBackgroundResource(R.drawable.colud_background)
+                binding.lottieAnimationView.setAnimation(R.raw.cloud)
+            }
+
+            "Light Rain", "Drizzle", "Moderate Rain", "Showers", "Heavy Rain" -> {
+                binding.root.setBackgroundResource(R.drawable.rain_background)
+                binding.lottieAnimationView.setAnimation(R.raw.rain)
+            }
+
+            "Light Snow", "Moderate Snow", "Heavy Snow", "Blizzard" -> {
+                binding.root.setBackgroundResource(R.drawable.snow_background)
+                binding.lottieAnimationView.setAnimation(R.raw.snow)
+            }
+
+            else -> {
+                binding.root.setBackgroundResource(R.drawable.sunny_background)
+                binding.lottieAnimationView.setAnimation(R.raw.sun)
+            }
+
+        }
+        binding.lottieAnimationView.playAnimation()
     }
 
     private fun date(): String {
